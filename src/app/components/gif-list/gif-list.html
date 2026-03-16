@@ -1,0 +1,9 @@
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  @for (group of groupedGiftList; track $index) {
+    <div class="grid gap-4">
+      @for (gif of group; track $index) {
+        <app-gif-card [source]="gif.source" [alt]="gif.alt" [title]="gif.title" />
+      }
+    </div>
+  }
+</div>
