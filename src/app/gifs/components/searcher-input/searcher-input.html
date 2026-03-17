@@ -1,0 +1,9 @@
+<div class="w-screen py-10 max-md:px-4 flex justify-center items-center">
+  <input
+    type="text"
+    placeholder="Search a gif..."
+    class="w-full h-10 rounded-md border border-gray-300 px-4 max-w-2xl placeholder:text-gray-400 text-gray-100"
+    (input)="onSearch(txtInput.value)"
+    #txtInput
+  />
+</div>

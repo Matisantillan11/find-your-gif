@@ -10,7 +10,7 @@ import { Gif } from '../interfaces/gif.interface';
 export class GifService {
   private http = inject(HttpClient);
 
-  trendingGifs = signal<Array<Gif>>([]);
+  gifsList = signal<Array<Gif>>([]);
 
   constructor() {
     this.getTrendingGifs();
@@ -44,7 +44,22 @@ export class GifService {
       })
       .subscribe((response) => {
         const gifs = this.mapGiphyResponseToGif(response.data) ?? [];
-        this.trendingGifs.set(gifs);
+        this.gifsList.set(gifs);
+      });
+  }
+
+  searchGifs(query: string) {
+    return this.http
+      .get<GiphyResponse>(`${environments.baseUrl}/search`, {
+        params: {
+          api_key: environments.apiKey as string,
+          q: query,
+          limit: 20,
+        },
+      })
+      .subscribe((response) => {
+        const gifs = this.mapGiphyResponseToGif(response.data) ?? [];
+        this.gifsList.set(gifs);
       });
   }
 }

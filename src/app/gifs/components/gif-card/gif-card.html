@@ -1,8 +1,9 @@
 <div class="w-full h-fit rounded-md overflow-hidden group relative">
   <img class="w-full h-auto rounded-md" [src]="source" [alt]="alt" />
   <div
-    class="transition-all group-hover:translate-y-0 translate-y-full h-full w-full absolute inset-0 bg-brand-brand900/50 duration-300 flex flex-col justify-end p-2"
+    class="px-4 transition-all group-hover:translate-y-0 translate-y-full h-full w-full absolute inset-0 bg-brand-brand900/50 duration-300 flex justify-between items-end p-2"
   >
-    <p class="text-lg text-gray-50">{{ title }}</p>
+    <p class="text-lg text-gray-50 max-w-[50%] truncate">{{ title }}</p>
+    <app-link-btn [source]="source" />
   </div>
 </div>
