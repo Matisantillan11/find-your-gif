@@ -1,0 +1,15 @@
+@if (gifDetails(); as gif) {
+  <div class="w-full h-full flex flex-col justify-center items-center py-10 gap-10">
+    <div class="flex flex-col items-center">
+      <h1 class="text-2xl font-bold text-gray-100 mb-4">{{ gif.title }}</h1>
+      <app-gif-card [id]="gif.id" [source]="gif.source" [alt]="gif.alt" [title]="gif.title" />
+    </div>
+
+    <div class="flex flex-col items-center my-20">
+      <h2 class="text-2xl font-bold text-gray-100 mb-4">Related gifs</h2>
+      <div class="max-md:px-4 lg:px-20">
+        <app-gif-list [gifsList]="gifsRelated()" [isLoading]="isLoading()" />
+      </div>
+    </div>
+  </div>
+}

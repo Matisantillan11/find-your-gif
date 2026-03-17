@@ -10,6 +10,11 @@ export interface GiphyResponse {
   pagination: Pagination;
 }
 
+export interface GiphyByIdResponse {
+  data: GiphyItem;
+  meta: Meta;
+}
+
 export interface GiphyItem {
   type: Type;
   id: string;

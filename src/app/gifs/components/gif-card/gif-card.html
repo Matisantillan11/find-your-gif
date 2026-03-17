@@ -1,4 +1,7 @@
-<div class="w-full h-fit rounded-md overflow-hidden group relative">
+<div
+  class="w-full h-fit rounded-md overflow-hidden group relative"
+  (click)="navigateToGiftsDetails()"
+>
   <img class="w-full h-auto rounded-md" [src]="source" [alt]="alt" />
   <div
     class="px-4 transition-all group-hover:translate-y-0 translate-y-full h-full w-full absolute inset-0 bg-brand-brand900/50 duration-300 flex justify-between items-end p-2"

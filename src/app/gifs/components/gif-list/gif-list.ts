@@ -1,26 +1,36 @@
-import { Component, computed, effect, inject, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { GiftCard } from '../gif-card/gif-card';
-import { GifService } from '../../services/gifs.service';
+import { GifCardSkeleton } from '../gif-card-skeleton/gif-card-skeleton';
+import { type Gif } from '../../interfaces/gif.interface';
+
+const SKELETON_COUNT = 20;
+const COLUMN_COUNT = 4;
 
 @Component({
   selector: 'app-gif-list',
   templateUrl: './gif-list.html',
-  imports: [GiftCard],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [GiftCard, GifCardSkeleton],
 })
 export class GifList {
-  gifService = inject(GifService);
+  gifsList = input.required<Array<Gif>>();
+  isLoading = input<boolean>(false);
 
   groupedGiftsList = computed(() =>
-    this.gifService.gifsList().reduce(
+    this.gifsList().reduce(
       (acc, gif, index) => {
-        const columnIndex = index % 4;
+        const columnIndex = index % COLUMN_COUNT;
         if (!acc[columnIndex]) {
           acc[columnIndex] = [];
         }
         acc[columnIndex].push(gif);
         return acc;
       },
-      [] as Array<Array<{ source: string; alt: string; title: string }>>,
+      [] as Array<Array<Gif>>,
     ),
+  );
+
+  skeletonColumns = Array.from({ length: COLUMN_COUNT }, (_, col) =>
+    Array.from({ length: Math.ceil(SKELETON_COUNT / COLUMN_COUNT) }, (__, row) => col * Math.ceil(SKELETON_COUNT / COLUMN_COUNT) + row),
   );
 }
