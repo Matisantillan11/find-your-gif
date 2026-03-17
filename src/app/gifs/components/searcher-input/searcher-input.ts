@@ -8,11 +8,14 @@ import { GifService } from '../../services/gifs.service';
 export class SearcherInput {
   private gifService = inject(GifService);
 
-  onSearch(value: string) {
-    if (!value || value.length < 3) {
+  onResetTrendingList(value: string) {
+    if (!value || value.length === 0) {
       this.gifService.getTrendingGifs();
       return;
     }
+  }
+
+  onSearch(value: string) {
     this.gifService.searchGifs(value);
   }
 }

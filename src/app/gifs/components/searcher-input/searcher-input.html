@@ -1,9 +1,13 @@
 <div class="w-screen py-10 max-md:px-4 flex justify-center items-center">
-  <input
-    type="text"
-    placeholder="Search a gif..."
-    class="w-full h-10 rounded-md border border-gray-300 px-4 max-w-2xl placeholder:text-gray-400 text-gray-100"
-    (input)="onSearch(txtInput.value)"
-    #txtInput
-  />
+  <div class="w-full max-w-2xl flex flex-col mx-auto gap-2">
+    <input
+      type="text"
+      placeholder="Search a gif..."
+      class="w-full h-10 rounded-md border border-gray-300 px-4 max-w-2xl placeholder:text-gray-400 text-gray-100"
+      (keyup.enter)="onSearch(txtInput.value)"
+      (input)="onResetTrendingList(txtInput.value)"
+      #txtInput
+    />
+    <p class="text-gray-400 text-xs">Press enter to search your gifs. Clear the input to reset your trending list.</p>
+  </div>
 </div>
