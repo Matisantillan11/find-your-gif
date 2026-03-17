@@ -2,13 +2,16 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { GifService } from '../../services/gifs.service';
-import { GiftCard } from '../../components/gif-card/gif-card';
+
 import { GifList } from '../../components/gif-list/gif-list';
+
+const SKELETON_COUNT = 20;
+const COLUMN_COUNT = 4;
 
 @Component({
   selector: 'app-gif-details',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GiftCard, GifList],
+  imports: [GifList],
   templateUrl: './gif-details.html',
 })
 export class GifDetails {
@@ -18,6 +21,13 @@ export class GifDetails {
   gifDetails = this.gifService.gifDetails;
   gifsRelated = this.gifService.gifsRelatedToAGif;
   isLoading = this.gifService.isLoading;
+
+  readonly skeletonColumns = Array.from({ length: COLUMN_COUNT }, (_, col) =>
+    Array.from(
+      { length: Math.ceil(SKELETON_COUNT / COLUMN_COUNT) },
+      (__, row) => col * Math.ceil(SKELETON_COUNT / COLUMN_COUNT) + row,
+    ),
+  );
 
   constructor() {
     this.route.params.pipe(takeUntilDestroyed()).subscribe((params) => {

@@ -30,7 +30,10 @@ export class GifList {
     ),
   );
 
-  skeletonColumns = Array.from({ length: COLUMN_COUNT }, (_, col) =>
-    Array.from({ length: Math.ceil(SKELETON_COUNT / COLUMN_COUNT) }, (__, row) => col * Math.ceil(SKELETON_COUNT / COLUMN_COUNT) + row),
+  readonly skeletonColumns = Array.from({ length: COLUMN_COUNT }, (_, col) =>
+    Array.from(
+      { length: Math.ceil(SKELETON_COUNT / COLUMN_COUNT) },
+      (__, row) => col * Math.ceil(SKELETON_COUNT / COLUMN_COUNT) + row,
+    ),
   );
 }

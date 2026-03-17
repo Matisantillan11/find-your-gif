@@ -2,7 +2,7 @@
   <div class="w-full h-full flex flex-col justify-center items-center py-10 gap-10">
     <div class="flex flex-col items-center">
       <h1 class="text-2xl font-bold text-gray-100 mb-4">{{ gif.title }}</h1>
-      <app-gif-card [id]="gif.id" [source]="gif.source" [alt]="gif.alt" [title]="gif.title" />
+      <img class="w-full h-auto rounded-md" [src]="gif.source" [alt]="gif.alt" />
     </div>
 
     <div class="flex flex-col items-center my-20">
@@ -12,4 +12,31 @@
       </div>
     </div>
   </div>
+} @else {
+  <div class="w-full h-full flex flex-col justify-center items-center py-10 gap-10" aria-hidden="true">
+    <!-- Main gif skeleton -->
+    <div class="flex flex-col items-center w-full">
+      <div class="h-8 w-64 bg-gray-200/30 animate-pulse rounded-md mb-4"></div>
+      <div class="w-full max-w-[400px] bg-gray-200/30 animate-pulse rounded-md" style="aspect-ratio: 1 / 1"></div>
+    </div>
+
+    <!-- Related gifs skeleton -->
+    <div class="flex flex-col items-center w-full my-20">
+      <div class="h-8 w-48 bg-gray-200/30 animate-pulse rounded-md mb-4"></div>
+      <div class="max-md:px-4 lg:px-20 w-full">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
+          @for (column of skeletonColumns; track $index) {
+            <div class="grid gap-4">
+              @for (item of column; track item) {
+                <div class="w-full rounded-md overflow-hidden">
+                  <div class="w-full bg-white/10 animate-pulse" style="aspect-ratio: 1 / 1"></div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
 }
+
