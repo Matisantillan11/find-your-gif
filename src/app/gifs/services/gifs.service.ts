@@ -22,23 +22,45 @@ export class GifService {
   }
 
   mapGiphyItemToGif(item: GiphyItem): Gif {
+    const bytes = parseInt(item.images.original.size ?? '0', 10);
     return {
       id: item.id,
       title: item.title,
       source: item.images.original.url,
       alt: item.alt_text,
       url: item.url,
+      rating: item.rating.toUpperCase(),
+      width: item.images.original.width,
+      height: item.images.original.height,
+      size: bytes ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '—',
+      frames: item.images.original.frames ?? '—',
+      username: `@${item.user?.username || item.username || 'unknown'}`,
+      updatedAt: item.import_datetime
+        ? new Date(item.import_datetime).toLocaleDateString('en-US')
+        : '—',
     };
   }
 
   mapGiphyResponseToGif(items: Array<GiphyItem>): Array<Gif> | undefined {
-    return items?.map((gif) => ({
-      id: gif.id,
-      title: gif.title,
-      source: gif.images.original.url,
-      alt: gif.alt_text,
-      url: gif.url,
-    }));
+    return items?.map((gif) => {
+      const bytes = parseInt(gif.images.original.size ?? '0', 10);
+      return {
+        id: gif.id,
+        title: gif.title,
+        source: gif.images.original.url,
+        alt: gif.alt_text,
+        url: gif.url,
+        rating: gif.rating.toUpperCase(),
+        width: gif.images.original.width,
+        height: gif.images.original.height,
+        size: bytes ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '—',
+        frames: gif.images.original.frames ?? '—',
+        username: `@${gif.user?.username || gif.username || 'unknown'}`,
+        updatedAt: gif.import_datetime
+          ? new Date(gif.import_datetime).toLocaleDateString('en-US')
+          : '—',
+      };
+    });
   }
 
   private trendingOffset = 0;

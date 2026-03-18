@@ -1,28 +1,63 @@
 @if (gifDetails(); as gif) {
-  <div class="w-full h-full flex flex-col justify-center items-center py-10 gap-10">
-    <div class="flex flex-col items-center">
-      <h1 class="text-2xl font-bold text-gray-100 mb-4">{{ gif.title }}</h1>
-      <img class="w-full h-auto rounded-md" [src]="gif.source" [alt]="gif.alt" />
+  <div class="w-full h-full flex flex-col py-5 md:py-10 gap-6 md:gap-16">
+
+    <!-- GIF + metadata side by side -->
+    <div class="flex flex-col lg:flex-row gap-6 md:gap-16 items-start py-10 px-8 md:px-16 lg:px-20">
+
+      <app-gif-preview [title]="gif.title" [source]="gif.source" [alt]="gif.alt" />
+
+      <div class="flex flex-col gap-6 w-full my-10">
+        <app-gif-metadata
+          [width]="gif.width"
+          [height]="gif.height"
+          [frames]="gif.frames"
+          [username]="gif.username"
+          [size]="gif.size"
+          [rating]="gif.rating"
+          [updatedAt]="gif.updatedAt"
+        />
+        <app-giphy-link [url]="gif.url" />
+      </div>
+
     </div>
 
-    <div class="flex flex-col items-center my-20">
+    <!-- Related gifs -->
+    <div class="flex flex-col items-center">
       <h2 class="text-2xl font-bold text-gray-100 mb-4">Related gifs</h2>
-      <div class="max-md:px-4 lg:px-20">
+      <div class="max-md:px-4 lg:px-20 w-full">
         <app-gif-list [gifsList]="gifsRelated()" [isLoading]="isLoading()" />
       </div>
     </div>
+
   </div>
 } @else {
-  <div class="w-full h-full flex flex-col justify-center items-center py-10 gap-10" aria-hidden="true">
-    <!-- Main gif skeleton -->
-    <div class="flex flex-col items-center w-full">
-      <div class="h-8 w-64 bg-gray-200/30 animate-pulse rounded-md mb-4"></div>
-      <div class="w-full max-w-[400px] bg-gray-200/30 animate-pulse rounded-md" style="aspect-ratio: 1 / 1"></div>
+  <div class="w-full h-full flex flex-col py-10 gap-16 px-4 md:px-8 lg:px-12" aria-hidden="true">
+
+    <!-- Skeleton: GIF + metadata -->
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+      <!-- Left skeleton -->
+      <div class="flex flex-col gap-3 w-full lg:max-w-[480px] shrink-0">
+        <div class="h-8 w-3/4 bg-white/10 animate-pulse rounded-md"></div>
+        <div class="w-full bg-white/10 animate-pulse rounded-xl" style="aspect-ratio: 1 / 1"></div>
+      </div>
+
+      <!-- Right skeleton -->
+      <div class="flex flex-col gap-8 w-full">
+        <div class="grid grid-cols-3 gap-x-6 gap-y-8">
+          @for (row of skeletonRows; track $index) {
+            <div class="flex flex-col gap-2">
+              <div class="h-4 w-20 bg-white/10 animate-pulse rounded-md"></div>
+              <div class="h-7 w-28 bg-white/10 animate-pulse rounded-md"></div>
+            </div>
+          }
+        </div>
+        <div class="h-10 w-36 bg-white/10 animate-pulse rounded-4xl"></div>
+      </div>
     </div>
 
-    <!-- Related gifs skeleton -->
-    <div class="flex flex-col items-center w-full my-20">
-      <div class="h-8 w-48 bg-gray-200/30 animate-pulse rounded-md mb-4"></div>
+    <!-- Skeleton: Related gifs -->
+    <div class="flex flex-col items-center w-full">
+      <div class="h-8 w-48 bg-white/10 animate-pulse rounded-md mb-4"></div>
       <div class="max-md:px-4 lg:px-20 w-full">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
           @for (column of skeletonColumns; track $index) {
@@ -37,6 +72,6 @@
         </div>
       </div>
     </div>
+
   </div>
 }
-
