@@ -81,3 +81,14 @@
 
   --shadow-inset-md: inset 0 -30px 60px -20px rgba(0, 0, 0, 0.9);
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+input {
+  @apply font-family-permanent-marker;
+}
