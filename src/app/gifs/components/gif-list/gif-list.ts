@@ -15,6 +15,7 @@ const COLUMN_COUNT = 4;
 export class GifList {
   gifsList = input.required<Array<Gif>>();
   isLoading = input<boolean>(false);
+  searchQuery = input<string>('');
 
   groupedGiftsList = computed(() =>
     this.gifsList().reduce(

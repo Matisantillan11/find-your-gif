@@ -3,4 +3,5 @@ export type Gif = {
   title: string;
   source: string;
   alt: string;
+  url: string;
 };

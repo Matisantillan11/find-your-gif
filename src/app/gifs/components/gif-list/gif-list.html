@@ -1,6 +1,5 @@
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
-  @if (isLoading() && gifsList().length === 0) {
-    <!-- Initial load: full skeleton grid -->
+@if (isLoading() && gifsList().length === 0) {  
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
     @for (column of skeletonColumns; track $index) {
       <div class="grid gap-4">
         @for (item of column; track item) {
@@ -8,18 +7,32 @@
         }
       </div>
     }
-  } @else {
-    <!-- Existing gifs -->
+  </div>
+} @else if (!isLoading() && gifsList().length === 0) {
+  <div class="flex flex-col items-center justify-center w-full py-24 gap-6 text-center">
+    <div class="text-9xl text-gray-50 font-family-permanent-marker select-none" aria-hidden="true">404</div>
+    <div class="flex flex-col gap-2">
+      @if (searchQuery()) {
+        <p class="text-xl font-semibold text-gray-100 font-family-permanent-marker">No results for <span class="text-brand-brand400">"{{ searchQuery() }}"</span></p>
+        <p class="text-sm text-gray-400 font-family-permanent-marker">Try a different keyword or check your spelling.</p>
+      } @else {
+        <p class="text-xl font-semibold text-gray-100 font-family-permanent-marker">No GIFs found</p>
+        <p class="text-sm text-gray-400 font-family-permanent-marker">Something went wrong loading the trending GIFs.</p>
+      }
+    </div>
+  </div>
+} @else {  
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
     @for (group of groupedGiftsList(); track $index) {
       <div class="grid gap-4">
         @for (gif of group; track gif.id) {
-          <app-gif-card [id]="gif.id" [source]="gif.source" [alt]="gif.alt" [title]="gif.title" />
+          <app-gif-card [id]="gif.id" [source]="gif.source" [alt]="gif.alt" [title]="gif.title" [url]="gif.url"/>
         }
-        <!-- Append one skeleton per column while loading more -->
+       
         @if (isLoading()) {
           <app-gif-card-skeleton />
         }
       </div>
     }
-  }
-</div>
+  </div>
+}

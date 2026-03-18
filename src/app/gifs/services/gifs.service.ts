@@ -27,6 +27,7 @@ export class GifService {
       title: item.title,
       source: item.images.original.url,
       alt: item.alt_text,
+      url: item.url,
     };
   }
 
@@ -36,6 +37,7 @@ export class GifService {
       title: gif.title,
       source: gif.images.original.url,
       alt: gif.alt_text,
+      url: gif.url,
     }));
   }
 
