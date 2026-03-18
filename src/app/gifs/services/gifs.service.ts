@@ -4,6 +4,8 @@ import { environments } from '../../../environments/environments';
 import { GiphyByIdResponse, GiphyItem, GiphyResponse } from '../interfaces/giphy.interface';
 import { type Gif } from '../interfaces/gif.interface';
 
+const PAGE_SIZE = 20;
+
 @Injectable({
   providedIn: 'root',
 })
@@ -37,35 +39,60 @@ export class GifService {
     }));
   }
 
-  getTrendingGifs() {
+  private trendingOffset = 0;
+  private searchOffset = 0;
+  currentQuery = signal<string>('');
+
+  getTrendingGifs(reset = true) {
+    if (reset) {
+      this.trendingOffset = 0;
+      this.currentQuery.set('');
+    }
     this.isLoading.set(true);
     return this.http
       .get<GiphyResponse>(`${environments.baseUrl}/trending`, {
         params: {
           api_key: environments.apiKey as string,
-          limit: 20,
+          limit: PAGE_SIZE,
+          offset: this.trendingOffset,
         },
       })
       .subscribe((response) => {
         const gifs = this.mapGiphyResponseToGif(response.data) ?? [];
-        this.gifsList.set(gifs);
+        this.trendingOffset += PAGE_SIZE;
+        if (reset) {
+          this.gifsList.set(gifs);
+        } else {
+          this.gifsList.update((current) => [...current, ...gifs]);
+        }
         this.isLoading.set(false);
       });
   }
 
-  searchGifs(query: string) {
+  searchGifs(query: string, reset = true) {
+    if (reset) {
+      this.currentQuery.set(query);
+      this.searchOffset = 0;
+      this.trendingOffset = 0;
+    }
     this.isLoading.set(true);
     return this.http
       .get<GiphyResponse>(`${environments.baseUrl}/search`, {
         params: {
           api_key: environments.apiKey as string,
-          q: query,
-          limit: 20,
+          q: this.currentQuery(),
+          limit: PAGE_SIZE,
+          offset: this.searchOffset,
         },
       })
       .subscribe((response) => {
         const gifs = this.mapGiphyResponseToGif(response.data) ?? [];
-        this.gifsList.set(gifs);
+        this.searchOffset += PAGE_SIZE;
+        if (reset) {
+          this.gifsList.set(gifs);
+        } else {
+          this.gifsList.update((current) => [...current, ...gifs]);
+        }
         this.isLoading.set(false);
       });
   }

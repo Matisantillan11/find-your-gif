@@ -1,5 +1,6 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
-  @if (isLoading()) {
+  @if (isLoading() && gifsList().length === 0) {
+    <!-- Initial load: full skeleton grid -->
     @for (column of skeletonColumns; track $index) {
       <div class="grid gap-4">
         @for (item of column; track item) {
@@ -8,10 +9,15 @@
       </div>
     }
   } @else {
+    <!-- Existing gifs -->
     @for (group of groupedGiftsList(); track $index) {
       <div class="grid gap-4">
         @for (gif of group; track gif.id) {
           <app-gif-card [id]="gif.id" [source]="gif.source" [alt]="gif.alt" [title]="gif.title" />
+        }
+        <!-- Append one skeleton per column while loading more -->
+        @if (isLoading()) {
+          <app-gif-card-skeleton />
         }
       </div>
     }

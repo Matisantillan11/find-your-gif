@@ -36,4 +36,6 @@ export class GifList {
       (__, row) => col * Math.ceil(SKELETON_COUNT / COLUMN_COUNT) + row,
     ),
   );
+
+  readonly skeletonRow = Array.from({ length: COLUMN_COUNT });
 }

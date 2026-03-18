@@ -1,4 +1,5 @@
 <div class="h-full w-full flex flex-col items-center px-4 md:px-8 lg:px-12">
   <app-searcher-input />
   <app-gif-list [gifsList]="gifsList()" [isLoading]="gifService.isLoading()" />
+  <div #sentinel class="w-full h-4"></div>
 </div>
